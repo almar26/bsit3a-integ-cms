@@ -1,0 +1,66 @@
+"use strict";
+
+module.exports = {
+  //@ts-ignore
+  // Fetch active students
+  async getStudents(ctx) {
+    try {
+      const students = await strapi.documents("api::student.student").findMany({
+        filters: {
+          student_status: "active",
+          course: {
+            id: 1,
+          },
+        },
+        populate: {
+          course: true,
+        },
+      });
+      ctx.body = students;
+      ctx.status = 200;
+    } catch (error) {
+      ctx.throw(500, error);
+    }
+  },
+
+  //@ts-ignore
+  // Create a new student
+  async createStudent(ctx) {
+    try {
+      const {
+        student_no,
+        last_name,
+        first_name,
+        middle_name,
+        year_level,
+        student_status,
+        course_id,
+      } = ctx.request.body;
+      const createStudent = await strapi
+        .documents("api::student.student")
+        .create({
+          data: {
+            student_no: student_no,
+            last_name: last_name,
+            first_name: first_name,
+            middle_name: middle_name,
+            year_level: year_level,
+            student_status: student_status,
+            course: course_id,
+          },
+          populate: {
+            course: true,
+          },
+        });
+
+      // Return the created student
+      ctx.body = createStudent;
+    } catch (error) {
+      ctx.throw(500, error);
+    }
+  },
+
+  //@ts-ignore
+  // Update student information
+  async updateStudent(ctx) {},
+};
