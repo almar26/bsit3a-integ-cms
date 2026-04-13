@@ -12,5 +12,10 @@ module.exports = {
       path: "/students/create",
       handler: "custom-controller.createStudent",
     },
+    {
+      method: "PUT",
+      path: "/students/update/:id",
+      handler: "custom-controller.updateStudent",
+    },
   ],
 };

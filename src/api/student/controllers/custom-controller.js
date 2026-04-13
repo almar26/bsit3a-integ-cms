@@ -62,5 +62,41 @@ module.exports = {
 
   //@ts-ignore
   // Update student information
-  async updateStudent(ctx) {},
+  async updateStudent(ctx) {
+    try {
+      const { id } = ctx.params;
+
+      const {
+        student_no,
+        last_name,
+        first_name,
+        middle_name,
+        year_level,
+        student_status,
+        course_id,
+      } = ctx.request.body;
+      const updateStudent = await strapi
+        .documents("api::student.student")
+        .update({
+          documentId: id,
+          data: {
+            student_no: student_no,
+            last_name: last_name,
+            first_name: first_name,
+            middle_name: middle_name,
+            year_level: year_level,
+            student_status: student_status,
+            course: course_id,
+          },
+          populate: {
+            course: true,
+          },
+        });
+
+      // Return the created student
+      ctx.body = updateStudent;
+    } catch (error) {
+      ctx.throw(500, error);
+    }
+  },
 };
